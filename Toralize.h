@@ -2,6 +2,7 @@
 #define TORALIZE_H
 
 #include <arpa/inet.h>
+#include <dlfcn.h>
 #include <netinet/in.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -38,7 +39,7 @@ struct proxy_response {
 
 typedef struct proxy_response Res;
 
-Req *request(const char *, const int);
-int main(int, char **);
+Req *request(struct sockaddr_in *);
+int connect(int, const struct sockaddr *, socklen_t);
 
 #endif
